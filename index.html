@@ -6,77 +6,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PATTERN RETRIEVAL · MINT COUNTDOWN</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=VT323&display=swap');
-
 :root {
-–p:  #39ff14;
-–pd: #1c8a0a;
-–pf: #0a3a04;
-–bg: #030b03;
-–scan: rgba(0,0,0,0.22);
-–glow: 0 0 6px #39ff14, 0 0 18px #39ff1455, 0 0 36px #39ff1422;
-–glow-sm: 0 0 3px #39ff14, 0 0 8px #39ff1444;
+  --p:  #39ff14;
+  --pd: #1c8a0a;
+  --pf: #0a3a04;
+  --bg: #030b03;
+  --scan: rgba(0,0,0,0.22);
+  --glow: 0 0 6px #39ff14, 0 0 18px #39ff1455, 0 0 36px #39ff1422;
+  --glow-sm: 0 0 3px #39ff14, 0 0 8px #39ff1444;
 }
-
 *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
 
 html, body {
 width:100%; min-height:100vh;
 background: var(–bg);
 color: var(–p);
-font-family: ‘Share Tech Mono’, monospace;
+font-family: ‘Courier New’, Courier, monospace;
 display:flex; flex-direction:column; align-items:center; justify-content:center;
-overflow-x: hidden;
+overflow-x:hidden;
 }
-
-/* scanlines */
 body::before {
 content:’’; position:fixed; inset:0; pointer-events:none; z-index:900;
 background: repeating-linear-gradient(0deg, transparent, transparent 2px, var(–scan) 2px, var(–scan) 4px);
 }
-/* vignette */
 body::after {
 content:’’; position:fixed; inset:0; pointer-events:none; z-index:901;
-background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0,0,0,.8) 100%);
+background: radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0,0,0,.82) 100%);
 }
 
-/* ── wrapper ── */
-.wrap {
-width: 100%; max-width: 680px;
-padding: 24px 20px;
-display: flex; flex-direction: column; gap: 0;
-}
+.wrap { width:100%; max-width:700px; padding:24px 20px; }
 
-/* ── top bar ── */
+/* topbar */
 .topbar {
 display:flex; justify-content:space-between; align-items:center;
-border-bottom: 1px solid var(–pd);
-padding-bottom: 12px; margin-bottom: 20px;
+border-bottom:1px solid var(–pd);
+padding-bottom:12px; margin-bottom:20px;
 }
 .logo {
-font-family:‘VT323’,monospace; font-size:1.5rem; letter-spacing:.18em;
+font-size:1.4rem; letter-spacing:.18em;
 text-shadow: var(–glow);
 animation: flicker 9s infinite;
+font-weight:bold;
 }
 .logo em { color:var(–pd); font-style:normal; }
-.topbar-meta {
-font-size:.58rem; letter-spacing:.15em; color:var(–pd);
-text-align:right; line-height:1.9;
-}
+.topbar-meta { font-size:.58rem; letter-spacing:.14em; color:var(–pd); text-align:right; line-height:2; }
 .topbar-meta b { color:var(–p); }
 
-/* ── CRT monitor ── */
+/* monitor */
 .monitor {
-position: relative;
-background: #010c01;
-border: 1px solid var(–pd);
+position:relative;
+background:#010c01;
+border:1px solid var(–pd);
 box-shadow: 0 0 0 1px #39ff1415, 0 0 40px #39ff140d, inset 0 0 80px rgba(0,0,0,.5);
-border-radius: 6px / 4px;
-overflow: hidden;
-padding: 28px 24px 52px;
+border-radius:6px / 4px;
+overflow:hidden;
+padding:24px 20px 52px;
 }
-
-/* CRT curvature glow */
 .monitor::before {
 content:’’; position:absolute; inset:0; pointer-events:none; z-index:10;
 background:
@@ -85,8 +70,6 @@ radial-gradient(ellipse at 50% 100%, rgba(57,255,20,.05) 0%, transparent 55%),
 radial-gradient(ellipse at 0%  50%,  rgba(57,255,20,.03) 0%, transparent 50%),
 radial-gradient(ellipse at 100% 50%, rgba(57,255,20,.03) 0%, transparent 50%);
 }
-
-/* RGB scan line drift */
 .monitor::after {
 content:’’; position:absolute; left:0; right:0; height:1px;
 top:0; z-index:11; pointer-events:none;
@@ -97,125 +80,104 @@ animation: scanmove 5s linear infinite;
 
 /* crosshairs */
 .ch { position:absolute; width:11px; height:11px; pointer-events:none; }
-.ch::before,.ch::after{content:’’;position:absolute;background:var(–pd);}
-.ch::before{width:1px;height:100%;left:50%;transform:translateX(-50%);}
-.ch::after {height:1px;width:100%;top:50%;transform:translateY(-50%);}
+.ch::before,.ch::after { content:’’; position:absolute; background:var(–pd); }
+.ch::before { width:1px; height:100%; left:50%; transform:translateX(-50%); }
+.ch::after  { height:1px; width:100%; top:50%;  transform:translateY(-50%); }
 .tl{top:7px;left:7px;} .tr{top:7px;right:7px;}
 .bl{bottom:46px;left:7px;} .br{bottom:46px;right:7px;}
 
-/* ── mon header ── */
+/* mon header */
 .mon-hdr {
 display:flex; justify-content:space-between;
-font-size:.58rem; letter-spacing:.18em; color:var(–pd);
-margin-bottom: 28px;
+font-size:.56rem; letter-spacing:.18em; color:var(–pd);
+margin-bottom:26px;
 }
 .mon-hdr .t { color:var(–p); text-shadow:var(–glow-sm); }
 
-/* ── digit stage ── */
+/* digit stage */
 .digit-stage {
 display:flex; justify-content:center; align-items:center;
-gap: 8px;
-margin-bottom: 28px;
-flex-wrap: wrap;
+gap:10px; margin-bottom:26px;
+flex-wrap:wrap;
 }
-
 .digit-group {
 display:flex; flex-direction:column; align-items:center; gap:8px;
 }
-.digit-row {
-display:flex; gap:6px;
-}
-.digit-label {
-font-size:.52rem; letter-spacing:.22em; color:var(–pd);
-}
+.digit-row { display:flex; gap:6px; }
+.digit-lbl { font-size:.5rem; letter-spacing:.22em; color:var(–pd); }
 
 /* pixel grid */
-.pixel-digit {
+.pd {
 display:grid;
-grid-template-columns: repeat(5, 1fr);
-gap: 4px;
+grid-template-columns: repeat(5,1fr);
+gap:4px;
 }
 .px {
-width: 14px; height: 14px;
-background: var(–pf);
-transition: background .07s, box-shadow .07s;
+width:13px; height:13px;
+background:var(–pf);
+transition:background .07s, box-shadow .07s;
 }
 .px.on {
-background: var(–p);
-box-shadow: 0 0 5px var(–p), 0 0 12px #39ff1466;
+background:var(–p);
+box-shadow:0 0 5px var(–p), 0 0 12px #39ff1466;
 }
-.px.glitch {
-background: var(–pd);
-box-shadow: none;
-animation: pxf .1s steps(1) infinite;
+.px.gl {
+background:var(–pd);
+animation:pxf .1s steps(1) infinite;
 }
-@keyframes pxf { 0%,100%{opacity:1} 50%{opacity:.25} }
+@keyframes pxf { 0%,100%{opacity:1} 50%{opacity:.2} }
 
 /* colon */
-.colon {
-display:flex; flex-direction:column; gap:10px;
-align-items:center; padding-bottom:22px;
-}
-.cdot {
-width:8px; height:8px;
-background:var(–p);
-box-shadow: var(–glow-sm);
-animation: blink 1s step-end infinite;
-}
+.colon { display:flex; flex-direction:column; gap:12px; align-items:center; padding-bottom:22px; }
+.cdot  { width:8px; height:8px; background:var(–p); box-shadow:var(–glow-sm); animation:blink 1s step-end infinite; }
 .cdot:nth-child(2) { animation-delay:.5s; }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.05} }
 
-/* ── status bar ── */
+/* status bar */
 .statusbar {
 position:absolute; bottom:0; left:0; right:0; height:40px;
 border-top:1px solid #39ff1430;
 background:#010801;
 display:flex; align-items:center;
-padding:0 14px; gap:16px;
-font-size:.56rem; letter-spacing:.14em; color:var(–pd);
+padding:0 14px; gap:14px;
+font-size:.54rem; letter-spacing:.13em; color:var(–pd);
 overflow:hidden;
 }
 .statusbar b { color:var(–p); }
 .sbd { color:var(–pf); }
 .ticker-w { margin-left:auto; overflow:hidden; white-space:nowrap; max-width:260px; }
-.ticker {
-display:inline-block;
-animation: tick-scroll 20s linear infinite;
-color:var(–pf); letter-spacing:.1em;
-}
-@keyframes tick-scroll { from{transform:translateX(100%)} to{transform:translateX(-100%)} }
+.ticker { display:inline-block; animation:tscroll 22s linear infinite; color:var(–pf); letter-spacing:.1em; }
+@keyframes tscroll { from{transform:translateX(100%)} to{transform:translateX(-100%)} }
 
-/* ── date picker ── */
+/* date picker */
 .picker-row {
-display:flex; align-items:center; gap:8px;
-font-size:.57rem; letter-spacing:.14em; color:var(–pd);
-flex-wrap:wrap; margin-bottom:20px;
+display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+font-size:.55rem; letter-spacing:.14em; color:var(–pd);
+margin-bottom:20px;
 }
-.picker-row label { color:var(–pd); }
 input[type=datetime-local] {
 background:#010c01; color:var(–p); border:1px solid var(–pd);
-font-family:‘Share Tech Mono’,monospace; font-size:.57rem;
-padding:5px 8px; outline:none; letter-spacing:.06em; cursor:crosshair;
+font-family:‘Courier New’,monospace; font-size:.55rem;
+padding:5px 8px; outline:none; cursor:crosshair;
 }
 input[type=datetime-local]:focus { border-color:var(–p); box-shadow:var(–glow-sm); }
 .set-btn {
-font-family:‘Share Tech Mono’,monospace; font-size:.56rem; letter-spacing:.16em;
+font-family:‘Courier New’,monospace; font-size:.55rem; letter-spacing:.15em;
 background:transparent; border:1px solid var(–pd); color:var(–pd);
 padding:5px 12px; cursor:crosshair; transition:all .15s;
 }
 .set-btn:hover { border-color:var(–p); color:var(–p); background:#39ff1412; }
 
-/* ── footer ── */
+/* footer */
 .footer {
 border-top:1px solid var(–pf);
-padding:11px 0 0;
-margin-top:18px;
-font-size:.53rem; letter-spacing:.15em; color:var(–pf);
+padding:10px 0 0; margin-top:16px;
+font-size:.5rem; letter-spacing:.15em; color:var(–pf);
 display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
 }
 
 @keyframes flicker {
-0%,93%,100%{opacity:1} 94%{opacity:.8} 96%{opacity:1} 98%{opacity:.88}
+0%,93%,100%{opacity:1} 94%{opacity:.78} 96%{opacity:1} 98%{opacity:.88}
 }
 </style>
 
@@ -225,10 +187,7 @@ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
 
   <div class="topbar">
     <div class="logo">PATTERN<em>//</em>RETRIEVAL</div>
-    <div class="topbar-meta">
-      STATUS: <b>ONLINE</b><br>
-      478 NFTs · 0.0069 ETH
-    </div>
+    <div class="topbar-meta">STATUS: <b>ONLINE</b><br>478 NFTs · 0.0069 ETH</div>
   </div>
 
   <div class="monitor">
@@ -241,10 +200,10 @@ display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
   <span id="runTag">RUN: 0001 — retrieving...</span>
 </div>
 
-<div class="digit-stage" id="digitStage"></div>
+<div class="digit-stage" id="stage"></div>
 
 <div class="picker-row">
-  <label>▸ TARGET DATE</label>
+  <span>▸ TARGET DATE</span>
   <input type="datetime-local" id="targetDate" />
   <button class="set-btn" id="setBtn">SET</button>
 </div>
@@ -283,113 +242,123 @@ const FONT = {
   '9':['01110','10001','10001','01111','00001','00010','01100'],
 };
 
-function makeDigit(id) {
-  const div = document.createElement('div');
-  div.className = 'pixel-digit';
-  div.id = 'pd-' + id;
-  for (let i = 0; i < 35; i++) {
-    const px = document.createElement('div');
-    px.className = 'px';
-    div.appendChild(px);
-  }
-  return div;
-}
+const IDS = ['d0','d1','h0','h1','m0','m1','s0','s1'];
+const digits = {};
 
-function setDigit(id, char, glitch=false) {
-  const div = document.getElementById('pd-' + id);
-  if (!div) return;
-  const rows = FONT[char] || FONT['0'];
-  const pxEls = div.querySelectorAll('.px');
-  let i = 0;
-  rows.forEach(row => {
-    row.split('').forEach(bit => {
-      const el = pxEls[i++];
-      el.className = 'px';
-      if (glitch) {
-        if (Math.random() < .5) el.classList.add(Math.random()<.6?'glitch':'on');
-      } else {
-        if (bit === '1') el.classList.add('on');
+function buildStage() {
+  const stage = document.getElementById('stage');
+  stage.innerHTML = '';
+
+  const groups = [
+    { ids:['d0','d1'], label:'DAYS' },
+    { colon:true },
+    { ids:['h0','h1'], label:'HRS'  },
+    { colon:true },
+    { ids:['m0','m1'], label:'MIN'  },
+    { colon:true },
+    { ids:['s0','s1'], label:'SEC'  },
+  ];
+
+  groups.forEach(g => {
+    if (g.colon) {
+      const c = document.createElement('div');
+      c.className = 'colon';
+      c.innerHTML = '<div class="cdot"></div><div class="cdot"></div>';
+      stage.appendChild(c);
+      return;
+    }
+    const grp = document.createElement('div');
+    grp.className = 'digit-group';
+    const row = document.createElement('div');
+    row.className = 'digit-row';
+    g.ids.forEach(id => {
+      const pd = document.createElement('div');
+      pd.className = 'pd';
+      pd.id = 'pd-' + id;
+      // build 35 pixels
+      for (let i = 0; i < 35; i++) {
+        const px = document.createElement('div');
+        px.className = 'px';
+        pd.appendChild(px);
       }
+      digits[id] = pd;
+      row.appendChild(pd);
     });
+    grp.appendChild(row);
+    const lbl = document.createElement('div');
+    lbl.className = 'digit-lbl';
+    lbl.textContent = g.label;
+    grp.appendChild(lbl);
+    stage.appendChild(grp);
   });
 }
 
-function makeColon() {
-  const c = document.createElement('div');
-  c.className = 'colon';
-  c.innerHTML = '<div class="cdot"></div><div class="cdot"></div>';
-  return c;
+function setDigit(id, char, glitch) {
+  const pd = document.getElementById('pd-' + id);
+  if (!pd) return;
+  const rows = FONT[char] || FONT['0'];
+  const pxEls = pd.querySelectorAll('.px');
+  let i = 0;
+  rows.forEach(row => {
+    for (let c = 0; c < 5; c++) {
+      const el = pxEls[i++];
+      if (!el) return;
+      el.className = 'px';
+      if (glitch) {
+        if (Math.random() < .5) el.classList.add(Math.random() < .6 ? 'gl' : 'on');
+      } else {
+        if (row[c] === '1') el.classList.add('on');
+      }
+    }
+  });
 }
-
-function makeGroup(ids, label) {
-  const g = document.createElement('div');
-  g.className = 'digit-group';
-  const row = document.createElement('div');
-  row.className = 'digit-row';
-  ids.forEach(id => row.appendChild(makeDigit(id)));
-  g.appendChild(row);
-  const lbl = document.createElement('div');
-  lbl.className = 'digit-label';
-  lbl.textContent = label;
-  g.appendChild(lbl);
-  return g;
-}
-
-const stage = document.getElementById('digitStage');
-stage.appendChild(makeGroup(['d0','d1'], 'DAYS'));
-stage.appendChild(makeColon());
-stage.appendChild(makeGroup(['h0','h1'], 'HRS'));
-stage.appendChild(makeColon());
-stage.appendChild(makeGroup(['m0','m1'], 'MIN'));
-stage.appendChild(makeColon());
-stage.appendChild(makeGroup(['s0','s1'], 'SEC'));
-
-// init all to 0
-['d0','d1','h0','h1','m0','m1','s0','s1'].forEach(id => setDigit(id,'0'));
-
-// default: 7 days
-let targetTime = new Date(Date.now() + 7*24*3600*1000);
-let maxTotal = Math.floor((targetTime - Date.now()) / 1000);
-let runCount = 1;
 
 function toLocalInput(d) {
-  return new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,16);
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 }
-document.getElementById('targetDate').value = toLocalInput(targetTime);
 
-document.getElementById('setBtn').addEventListener('click', () => {
-  const val = document.getElementById('targetDate').value;
-  if (!val) return;
-  targetTime = new Date(val);
-  maxTotal = Math.max(1, Math.floor((targetTime - Date.now())/1000));
-  runCount++;
-  document.getElementById('sbRun').textContent = String(runCount).padStart(4,'0');
-  document.getElementById('runTag').textContent = 'RUN: ' + String(runCount).padStart(4,'0') + ' — retrieving...';
-  tick();
-});
+let targetTime = new Date(Date.now() + 7 * 24 * 3600 * 1000);
+let maxTotal = Math.floor((targetTime - Date.now()) / 1000);
+let runCount = 1;
 
 function tick() {
   const diff = Math.max(0, targetTime - Date.now());
   const total = Math.floor(diff / 1000);
-  const dd = String(Math.min(Math.floor(total/86400),99)).padStart(2,'0');
-  const hh = String(Math.floor((total%86400)/3600)).padStart(2,'0');
-  const mm = String(Math.floor((total%3600)/60)).padStart(2,'0');
-  const ss = String(total%60).padStart(2,'0');
-  setDigit('d0',dd[0]); setDigit('d1',dd[1]);
-  setDigit('h0',hh[0]); setDigit('h1',hh[1]);
-  setDigit('m0',mm[0]); setDigit('m1',mm[1]);
-  setDigit('s0',ss[0]); setDigit('s1',ss[1]);
-  const pct = maxTotal > 0 ? Math.min(100, Math.round((maxTotal-total)/maxTotal*100)) : 100;
+  const dd = String(Math.min(Math.floor(total / 86400), 99)).padStart(2, '0');
+  const hh = String(Math.floor((total % 86400) / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((total % 3600) / 60)).padStart(2, '0');
+  const ss = String(total % 60).padStart(2, '0');
+
+  setDigit('d0', dd[0]); setDigit('d1', dd[1]);
+  setDigit('h0', hh[0]); setDigit('h1', hh[1]);
+  setDigit('m0', mm[0]); setDigit('m1', mm[1]);
+  setDigit('s0', ss[0]); setDigit('s1', ss[1]);
+
+  const pct = maxTotal > 0 ? Math.min(100, Math.round((maxTotal - total) / maxTotal * 100)) : 100;
   document.getElementById('sbPct').textContent = pct + '%';
   if (total <= 0) {
     document.getElementById('runTag').textContent = 'RUN: ' + String(runCount).padStart(4,'0') + ' — MINT IS LIVE';
   }
 }
 
-// occasional glitch
-setInterval(()=>{ if(Math.random()<.3) { setDigit('s0','?',true); setDigit('s1','?',true); } }, 2800);
-setInterval(()=>{ if(Math.random()<.1) { setDigit('m0','?',true); setDigit('m1','?',true); } }, 6500);
+document.getElementById('setBtn').addEventListener('click', () => {
+  const val = document.getElementById('targetDate').value;
+  if (!val) return;
+  targetTime = new Date(val);
+  maxTotal = Math.max(1, Math.floor((targetTime - Date.now()) / 1000));
+  runCount++;
+  document.getElementById('sbRun').textContent = String(runCount).padStart(4, '0');
+  document.getElementById('runTag').textContent = 'RUN: ' + String(runCount).padStart(4, '0') + ' — retrieving...';
+  tick();
+});
 
+// glitch pulses
+setInterval(() => { if (Math.random() < .3) { setDigit('s0','?',true); setDigit('s1','?',true); } }, 2800);
+setInterval(() => { if (Math.random() < .1) { setDigit('m1','?',true); } }, 6500);
+
+// init
+buildStage();
+document.getElementById('targetDate').value = toLocalInput(targetTime);
 tick();
 setInterval(tick, 1000);
 </script>
